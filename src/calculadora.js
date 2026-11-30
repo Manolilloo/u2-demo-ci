@@ -25,6 +25,7 @@ function mensaje() {
   return 'Este es un mensaje de prueba 2.';
 }
 
+
 // Exportamos las funciones que queremos que sean "públicas"
 // para que los tests (y otras partes de la app) puedan usarlas.
 // ¡No olvidar añadir la nueva función aquí!
