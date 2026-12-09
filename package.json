@@ -11,12 +11,14 @@
     "ci",
     "devops",
     "jest",
-    "node"
+    "node",
+    "express"
   ],
   "author": "Tu Nombre/Nombre del Centro",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.22.3"
+    "express": "^4.22.3",
+    "morgan": "^1.12.1"
   },
   "devDependencies": {
     "jest": "^29.7.0"
