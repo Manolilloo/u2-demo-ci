@@ -1,19 +1,32 @@
-name: Pruebas de CI
+name: CI Pipeline
 
+# 1. DISPARADOR (Trigger)
+# Se ejecuta en Pull Requests a 'master'
 on:
   pull_request:
     branches: [ master ]
 
+# 2. JOBS (Tareas)
+# Definimos los "trabajos" que se van a ejecutar
 jobs:
+  # --- JOB 1: TEST (CI) ---
   test:
+    name: Test (CI)
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout del código
+        uses: actions/checkout@v3
 
-      - uses: actions/setup-node@v4
+      - name: Configurar Node.js v24
+        uses: actions/setup-node@v3
         with:
-          {node-version: '20',
-          cache: 'npm'}
+          node-version: '24'
+          cache: 'npm'
 
-      - run: npm ci
-      - run: npm test
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar tests
+        run: npm test
